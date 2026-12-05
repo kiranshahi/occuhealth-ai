@@ -1,2 +1,10 @@
 # occuhealth-ai
 An explainable, agentic AI decision-support platform for occupational health surveillance.
+
+### Datasets:
+The project uses publicly available datasets from the National Health Interview Survey (NHIS), conducted by the National Center for Health Statistics (NCHS), CDC, United States.
+
+| Dataset | Description|
+| ------------- | ------------- |
+|[Sample adult 2025](https://www.cdc.gov/nchs/nhis/documentation/2025-nhis.html)|Contains 24,215 adult respondents and 577 variables covering demographics, employment, lifestyle, chronic health conditions, mental health, musculoskeletal pain and sickness absence.|
+|[Sample Adult 2015](https://archive.cdc.gov/www_cdc_gov/nchs/nhis/nhis_2015_data_release.htm)|Contains 33,672 adult respondents and 650 variables, including the Occupational Health Supplement (OHS). Provides detailed information on occupation, industry, workplace exposures, physical exertion, working conditions, psychosocial factors and work-related health conditions.|
