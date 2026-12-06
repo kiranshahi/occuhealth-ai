@@ -8,3 +8,10 @@ The project uses publicly available datasets from the National Health Interview 
 | ------------- | ------------- |
 |[Adult Health 2025](https://www.cdc.gov/nchs/nhis/documentation/2025-nhis.html)|Contains 24,215 adult respondents and 577 variables covering demographics, employment, lifestyle, chronic health conditions, mental health, musculoskeletal pain and sickness absence.|
 |[Adult Health 2015](https://archive.cdc.gov/www_cdc_gov/nchs/nhis/nhis_2015_data_release.htm)|Contains 33,672 adult respondents and 650 variables, including the Occupational Health Supplement (OHS). Provides detailed information on occupation, industry, workplace exposures, physical exertion, working conditions, psychosocial factors and work-related health conditions.|
+
+
+### How to run
+Please run the following command in your terminal. Also make sure that you have installed `fastapi uvicorn`
+
+
+`python -m uvicorn api.main:app --reload`
