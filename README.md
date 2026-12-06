@@ -6,7 +6,7 @@ OccuHealth-AI integrates machine learning (ML), explainable AI (XAI), retrieval-
 ![Sytem Preview](docs/img/demo.png)
 
 ## System architecture
-![OccuHealth-AI Architecture](docs/img/System_Architecture.png)
+![OccuHealth-AI Architecture](docs/img/system-architecture.png)
 
 ### Datasets:
 The project uses publicly available datasets from the National Health Interview Survey (NHIS), conducted by the National Center for Health Statistics (NCHS), CDC, United States.
