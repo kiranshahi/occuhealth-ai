@@ -1,0 +1,326 @@
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#FFF">
+          <title>stethoscope</title>
+          <path d="M19,8C19.56,8 20,8.43 20,9A1,1 0 0,1 19,10C18.43,10 18,9.55 18,9C18,8.43 18.43,8 19,8M2,2V11C2,13.96 4.19,16.5 7.14,16.91C7.76,19.92 10.42,22 13.5,22A6.5,6.5 0 0,0 20,15.5V11.81C21.16,11.39 22,10.29 22,9A3,3 0 0,0 19,6A3,3 0 0,0 16,9C16,10.29 16.84,11.4 18,11.81V15.41C18,17.91 16,19.91 13.5,19.91C11.5,19.91 9.82,18.7 9.22,16.9C12,16.3 14,13.8 14,11V2H10V5H12V11A4,4 0 0,1 8,15A4,4 0 0,1 4,11V5H6V2H2Z" />
+        </svg>
+      </div>
+      <div>
+        <strong>OccuHealth<span> AI</span></strong>
+        <small>Workspace</small>
+      </div>
+    </div>
+    <div class="nav-label">WORKSPACE</div>
+    <nav aria-label="Workspace">
+      @for (item of viewOptions; track item.id) {
+      <button type="button" class="nav-item" [class.active]="view() === item.id" [attr.aria-current]="view() === item.id ? 'page' : null" (click)="chooseView(item.id)"><span class="material-symbols-outlined" aria-hidden="true">{{item.icon}}</span>{{item.label}}</button>
+      }
+    </nav>
+
+    <div class="sidebar-bottom">
+      <small>OccuHealth AI v0.1</small>
+    </div>
+  </aside>
+  <main class="workspace">
+    <header class="topbar">
+      <div class="breadcrumb">Workspace <span>/</span> {{view() === 'assistant' ? 'AI Assistant' : view() === 'model' ? 'Model lab' : 'Research'}}</div>
+      <div class="top-right">
+        <a href="http://127.0.0.1:8000/docs" target="_blank" rel="noopener noreferrer" class="api-link"> 
+          API docs <span class="material-symbols-outlined">trending_up</span> 
+        </a>
+      </div>
+    </header>
+    <div class="content">
+      @switch (view()) { @case ('assistant') {
+      <section class="heading">
+        <div>
+          <div class="eyebrow">INTELLIGENT RESEARCH ASSISTANT</div>
+          <h1>Explore occupational health</h1>
+        </div>
+        <button class="secondary new-chat" [disabled]="busy() || !turns().length" (click)="clearChat()">+ New session</button>
+      </section>
+      <div class="workspace-grid">
+        <section class="card chat">
+          <div class="card-header">
+            <div class="header-icon">✧</div>
+            <div>
+              <h2>AI assistant</h2>
+              <p>Quick demo for occupational healt QnA using Agentic AI</p>
+            </div>
+            <span class="tag">Qwen3</span>
+          </div>
+          <div class="chat-body" aria-live="polite">
+            @if (!turns().length) {
+            <div class="welcome">
+              <div class="welcome-icon">✧</div>
+              <h2>How can I help with your research?</h2>
+              <p>Choose a suggested question or start with your own general enquiry.</p>
+            </div>
+            <div class="suggestions">
+              @for (suggestion of suggestions; track suggestion) {
+              <button (click)="fillQuestion(suggestion)">
+                <span>{{suggestion}}</span>
+                <span aria-hidden="true">↗</span>
+              </button>
+              }
+            </div>
+            <button class="demo-link" (click)="prepareCombinedDemo()">Try a combined model + guidance demonstration →</button>
+            } @for (turn of turns(); track turn.id) {
+            <article class="turn" [class.selected]="selectedTurn() === turn.id">
+              <div class="user-message">
+                <small> YOU @if (turn.profile) { {{turn.profile === 'demo_a' ? 'Fictional Employee A' : 'Fictional Employee B'}} } </small>
+                <p>{{turn.question}}</p>
+              </div>
+              <div class="answer-message">
+                <div class="assistant-label">
+                  <span>✧</span>
+                  <strong>OccuHealth AI</strong>
+                  @if (turn.response) {
+                  <span class="tag" [class.warning]="turn.response.status !== 'answered'">{{statusLabel(turn.response.status)}}</span>}
+                </div>
+                @if (turn.response; as res) {
+                <div class="answer-text">{{res.answer}}</div>
+                <div class="answer-footer">
+                  <small>{{turn.elapsed | number:'1.1-1'}}s · {{res.tool_results.length}} tool result(s)</small>
+                  <button class="text-button" (click)="selectedTurn.set(turn.id)">Review evidence →</button>
+                </div>
+                @if (res.status !== 'answered') {
+                <small class="muted">This response may be incomplete. Review the tool trace before using it.</small>
+                } } @else if (turn.error) {
+                <p class="error" role="alert">{{turn.error}}</p>
+                <button class="text-button" (click)="fillQuestion(turn.question)">Use question again</button>
+                } @else {
+                <div class="loading-line"><span class="spinner"></span> Selecting tools and processing results ...</div>
+                <p class="muted">Local model inference may take a minute or longer.</p>
+                }
+              </div>
+            </article>
+            }
+          </div>
+          <div class="composer">
+            <label for="profile">Agent tool scope</label>
+            <select id="profile" [value]="profile() ?? ''" (change)="setProfile($any($event.target).value)" [disabled]="busy()">
+              <option value="">General guidance only</option>
+              <option value="demo_a">Include fictional employee A</option>
+              <option value="demo_b">Include fictional employee B</option>
+            </select>
+            <label class="sr-only" for="question">Ask a research question</label>
+            <textarea id="question" rows="3" maxlength="1000" placeholder="Ask about occupational health guidance ..." [value]="question()" (input)="question.set($any($event.target).value)" [disabled]="busy()"></textarea>
+            <div class="composer-bottom">
+              <small>{{question().length}} / 1000 . No identifiable worker information</small>
+              <button class="primary" (click)="send()" [disabled]="!canSend()">
+                {{ busy() ? 'Processing ...' : 'Ask assistant' }}
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </div>
+        </section>
+        <aside class="evidence-column">
+          <section class="card evidence">
+            <div class="card-header">
+              <div class="header-icon soft">⌘</div>
+              <div>
+                <h2>Agent activity</h2>
+                <p>Actual tool execution trace</p>
+              </div>
+            </div>
+            @if (response(); as res) { @if (!res.tool_results.length) {
+            <div class="empty-small">No supported tools executed.</div>
+            } @for (tool of res.tool_results; track $index) {
+            <div class="tool-row">
+              <span class="tool-indicator" [class.failed]="tool.status !== 'ok'">{{tool.status === 'ok' ? '✓' : '!'}}</span>
+              <div>
+                <strong>{{toolLabel(tool.tool)}}</strong>
+                <small>{{tool.tool}}</small>@if (tool.detail) {<small class="error-text">{{tool.detail}}</small>}
+              </div>
+              <span class="tag" [class.warning]="tool.status !== 'ok'">{{tool.status === 'ok' ? 'Executed' : 'Error'}}</span>
+            </div>
+            }
+            <div class="trace-footer">Stopped: {{res.stop_reason.replaceAll('_',' ')}}</div>
+            } @else {
+            <div class="empty-small">
+              <span class="empty-symbol">◎</span>
+              <p>Tool activity will appear here after a request.</p>
+            </div>
+            }
+          </section>
+          <section class="card evidence">
+            <div class="card-header">
+              <div class="header-icon soft">▤</div>
+              <div>
+                <h2>Evidence sources</h2>
+                <p>Review the original guidance</p>
+              </div>
+              @if (response(); as res) {<span class="tag">{{res.sources.length}}</span>}
+            </div>
+            @if (response(); as res) { @for (source of res.sources; track source.id) {
+            <article class="source">
+              <div class="source-top">
+                <span class="citation">{{source.citation}}</span>
+                <strong>{{source.publisher || 'Public guidance'}}</strong>
+              </div>
+              @if (allowedSource(source.url)) {<a [href]="source.url" target="_blank" rel="noopener noreferrer">{{source.title}} ↗</a>} @else {<strong>{{source.title}}</strong><small>Unrecognised URL; link not displayed.</small>}
+              <small>{{source.jurisdiction || 'Great Britain'}}@if(source.reviewed_on){ · Reviewed {{source.reviewed_on}}}</small>
+            </article>
+            } @empty {
+            <div class="empty-small">No cited guidance for this result.</div>
+            } } @else {
+            <div class="empty-small">
+              <span class="empty-symbol">▤</span>
+              <p>Citations from HSE and Acas will appear here.</p>
+            </div>
+            }
+          </section>
+          @if (chatPrediction(); as prediction) {
+          <section class="card compact-pred">
+            <span class="tag">Fictional demonstration</span>
+            <div class="metric-value">{{prediction.probability | percent:'1.1-1'}}</div>
+            <strong>Historical classifier probability</strong>
+            <p>See the Predictive Model section to explore SHAP directly.</p>
+          </section>
+          }
+          <div class="notice">
+            <strong>Human review required</strong>
+            <p>Summaries and tool outputs are research prototype,maynot be suitable for clinical or employment decisions.</p>
+          </div>
+        </aside>
+      </div>
+      } @case ('model') {
+      <section class="heading">
+        <div>
+          <div class="eyebrow">EXPLAINABLE MACHINE LEARNING</div>
+          <h1>Model lab</h1>
+          <p>Inspect classifier outputs and feature contributions on fixed fictional data.</p>
+        </div>
+      </section>
+      <div class="lab-grid">
+        <section class="card profile-card">
+          <div class="card-header">
+            <div class="header-icon">▥</div>
+            <div>
+              <h2>Choose a fictional profile</h2>
+              <p>These are not real records.</p>
+            </div>
+          </div>
+          <div class="profile-picker">
+            @for (p of profiles; track p.id) {
+            <button class="profile-option" [class.chosen]="modelProfile() === p.id" [disabled]="modelBusy()" (click)="chooseProfile(p.id)"><strong>{{p.name}}</strong><small>{{p.subtitle}}</small><span>{{modelProfile() === p.id ? '●' : '○'}}</span></button>
+            }
+          </div>
+          <dl class="details">
+            <div>
+              <dt>Age</dt>
+              <dd>{{profileDetails().age}}</dd>
+            </div>
+            <div>
+              <dt>Sex</dt>
+              <dd>{{profileDetails().sex}}</dd>
+            </div>
+            <div>
+              <dt>BMI category</dt>
+              <dd>{{profileDetails().bmi_category}}</dd>
+            </div>
+            <div>
+              <dt>Smoking status</dt>
+              <dd>{{profileDetails().smoking_status}}</dd>
+            </div>
+            <div>
+              <dt>Asthma history</dt>
+              <dd>{{profileDetails().asthma_history ? 'Yes' : 'No'}}</dd>
+            </div>
+            <div>
+              <dt>COPD</dt>
+              <dd>{{profileDetails().copd ? 'Yes' : 'No'}}</dd>
+            </div>
+            <div>
+              <dt>Hypertension</dt>
+              <dd>{{profileDetails().hypertension ? 'Yes' : 'No'}}</dd>
+            </div>
+            <div>
+              <dt>Diabetes</dt>
+              <dd>{{profileDetails().diabetes ? 'Yes' : 'No'}}</dd>
+            </div>
+          </dl>
+          <div class="profile-actions">
+            <button class="primary full" [disabled]="modelBusy()" (click)="runModel()">{{modelBusy() ? 'Calculating…' : 'Run classifier + SHAP'}} →</button><small>Direct request to <code>/explain</code>; no LLM routing.</small>
+          </div>
+        </section>
+        <div class="lab-results">
+          @if (modelBusy()) {
+          <section class="card result-placeholder">
+            <span class="spinner"></span>
+            <h2>Calculating explanation</h2>
+            <p>Loading classifier and SHAP results from FastAPI.</p>
+          </section>
+          } @else if (modelError()) {
+          <section class="card result-placeholder"><div class="error" role="alert">{{modelError()}}</div></section>
+          } @else if (modelResult(); as pred) {
+          <section class="card metric">
+            <div>
+              <div class="eyebrow">RETROSPECTIVE CLASSIFIER</div>
+              <div class="metric-value">{{pred.probability | percent:'1.1-1'}}</div>
+              <p>Probability of the historical NHIS absence class for the fictional input.</p>
+              <small>Target: {{pred.target}} · Not a validated future risk score</small>
+            </div>
+            <div class="prob-track" role="meter" aria-label="Historical classifier probability" [attr.aria-valuenow]="pred.probability * 100" aria-valuemin="0" aria-valuemax="100"><div [style.width.%]="pred.probability * 100"></div></div>
+          </section>
+          } @else {
+          <section class="card result-placeholder">
+            <div class="welcome-icon">▥</div>
+            <h2>Explore a classifier result</h2>
+            <p>Select a fictional profile and run the model. No results are simulated in live mode.</p>
+          </section>
+          } @if (modelResult()?.explanation; as exp) {
+          <section class="card shap-card">
+            <div class="card-header">
+              <div class="header-icon">⇄</div>
+              <div>
+                <h2>SHAP feature contributions</h2>
+                <p>Impact on model output · {{exp.units}}</p>
+              </div>
+            </div>
+            <div class="legend">
+              <span> <i class="swatch neg"></i> Negative contribution </span>
+              <span> <i class="swatch pos"></i> Positive contribution </span>
+            </div>
+            <div class="shap-list">
+              @for (f of exp.top_features; track $index) {
+              <div class="shap-row">
+                <span class="feature" [title]="f.feature">{{cleanFeature(f.feature)}}</span>
+                <div class="bar-axis">
+                  <i class="zero"></i>
+                  <i class="bar" [class.negative]="f.shap_value < 0" [style.width.%]="featureWidth(f.shap_value,exp.top_features)" [style.left.%]="f.shap_value < 0 ? 50-featureWidth(f.shap_value,exp.top_features) : 50"></i>
+                </div>
+                <span class="value">{{f.shap_value > 0 ? '+' : ''}}{{f.shap_value | number:'1.3-3'}}</span>
+              </div>
+              }
+            </div>
+            <div class="shap-meta">
+              <div>
+                <small>Baseline</small>
+                <strong>{{exp.baseline | number:'1.4-4'}}</strong>
+              </div>
+              <div>
+                <small>Model output</small>
+                <strong>{{exp.model_output | number:'1.4-4'}}</strong>
+              </div>
+              <div>
+                <small>Other features</small>
+                <strong>{{(exp.other_features_sum ?? 0) | number:'1.4-4'}}</strong>
+              </div>
+            </div>
+            <p class="panel-note">SHAP contributions describe model associations, not causal effects. Log-odds contributions are not percentage-point changes.</p>
+          </section>
+          }
+          <div class="notice">
+            <strong>Interpretation boundary</strong>
+            <p>Model trained on US NHIS survey data. It is not validated for predicting future absence or making decisions about UK workers.</p>
+          </div>
+        </div>
+      </div>
+      } }
+    </div>
+  </main>
+</div>
