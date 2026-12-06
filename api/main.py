@@ -13,11 +13,10 @@ MODEL_DIR = Path(os.environ.get("OCCUHEALTH_MODEL_DIR", Path(__file__).resolve()
 
 FEATURES = ["age", "sex", "bmi_category", "smoking_status", "asthma_history", "copd", "hypertension", "diabetes",]
 
-app = FastAPI(
-    title="OccuHealth AI",
-    description="Research prototype: classifies retrospective self-reported NHIS absence. ",
-    version="0.1.0",
-)
+app = FastAPI(title="OccuHealth AI", description="Research prototype: classifies self-reported NHIS absence. ", version="0.1.0")
+
+from rag.router import router as rag_router
+app.include_router(rag_router)
 
 
 class WorkerFeatures(BaseModel):
