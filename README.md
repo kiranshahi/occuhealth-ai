@@ -15,3 +15,16 @@ Please run the following command in your terminal. Also make sure that you have 
 
 
 `python -m uvicorn api.main:app --reload`
+
+### Retrieval Augmented Generation (RAG)
+
+Vector database: chromadb
+embedding: all-MiniLM-L6-v2
+
+##### For retrieval test
+`curl -X 'POST' 'http://127.0.0.1:8000/rag/search' -H 'accept: */*' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "question": "How can employers manage workplace stress?",
+    "k": 3
+}'`

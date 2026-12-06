@@ -18,6 +18,9 @@ app = FastAPI(title="OccuHealth AI", description="Research prototype: classifies
 from rag.router import router as rag_router
 app.include_router(rag_router)
 
+from rag.qa_router import router as qa_router
+app.include_router(qa_router)
+
 
 class WorkerFeatures(BaseModel):
     age: int = Field(ge=18, le=85, description="85 represents age 85+")
