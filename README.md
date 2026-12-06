@@ -47,14 +47,14 @@ Currently available tools are
 #### AGENT test case
 
 ##### RAG
-```
+```json
 {
   "question": "How can employers manage workplace stress?"
 }
 ```
 
 ##### Machine learning prediction
-```
+```json
 {
   "question": "Show the historical absence classifier output for the fictional demo profile.",
   "demo_profile": "demo_a"
