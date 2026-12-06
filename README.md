@@ -1,11 +1,18 @@
 # occuhealth-ai
-An explainable, agentic AI decision-support platform for occupational health surveillance.
+An explainable, agentic AI decision-support prototype for occupational health surveillance.
+
+OccuHealth-AI integrates machine learning (ML), explainable AI (XAI), retrieval-augmented generation (RAG), and large language model (LLM) tool orchestration to explore sickness absence, analyse structured health data, and return evidence-informed occupational health guidance.
+
+![Sytem Preview](docs/img/demo.png)
+
+## System architecture
+![OccuHealth-AI Architecture](docs/img/System_Architecture.png)
 
 ### Datasets:
 The project uses publicly available datasets from the National Health Interview Survey (NHIS), conducted by the National Center for Health Statistics (NCHS), CDC, United States.
 
 | Dataset | Description|
-| ------------- | ------------- |
+| ----------------- | ------------- |
 |[Adult Health 2025](https://www.cdc.gov/nchs/nhis/documentation/2025-nhis.html)|Contains 24,215 adult respondents and 577 variables covering demographics, employment, lifestyle, chronic health conditions, mental health, musculoskeletal pain and sickness absence.|
 |[Adult Health 2015](https://archive.cdc.gov/www_cdc_gov/nchs/nhis/nhis_2015_data_release.htm)|Contains 33,672 adult respondents and 650 variables, including the Occupational Health Supplement (OHS). Provides detailed information on occupation, industry, workplace exposures, physical exertion, working conditions, psychosocial factors and work-related health conditions.|
 
@@ -40,24 +47,24 @@ Currently available tools are
 #### AGENT test case
 
 ##### RAG
-`
+```
 {
   "question": "How can employers manage workplace stress?"
 }
-`
+```
 
 ##### Machine learning prediction
-`
+```
 {
   "question": "Show the historical absence classifier output for the fictional demo profile.",
   "demo_profile": "demo_a"
 }
-`
+```
 
 #### Multi tool orchestration
-`
+```json
 {
   "question": "Explain the fictional demo prediction and provide general guidance on workplace stress.",
   "demo_profile": "demo_b"
 }
-`
+```
