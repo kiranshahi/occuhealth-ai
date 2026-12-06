@@ -6,7 +6,7 @@ from urllib.request import Request, build_opener, ProxyHandler
 from fastapi import HTTPException
 from pydantic import ValidationError
 
-from agent.tools import available_tools, execute_tool, DEMO_PROFILES
+from agents.tools import available_tools, execute_tool, DEMO_PROFILES
 
 MAX_ROUNDS = 4
 MAX_CALLS = 3

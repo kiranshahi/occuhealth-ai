@@ -28,3 +28,30 @@ embedding: all-MiniLM-L6-v2
     "question": "How can employers manage workplace stress?",
     "k": 3
 }'`
+
+
+### Agentic AI
+API call to end point `/agent/ask` will activate AI Agnet. Which will use Qwen3 to decide which tool is needed for given question.
+Currently available tools are
+- ML classifier 
+- SHAP explainer
+- RAG pipline
+
+#### AGENT test case
+
+##### RAG
+{
+  "question": "How can employers manage workplace stress?"
+}
+
+##### Machine learning prediction
+{
+  "question": "Show the historical absence classifier output for the fictional demo profile.",
+  "demo_profile": "demo_a"
+}
+
+#### Multi tool orchestration
+{
+  "question": "Explain the fictional demo prediction and provide general guidance on workplace stress.",
+  "demo_profile": "demo_b"
+}

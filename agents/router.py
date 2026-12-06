@@ -2,8 +2,8 @@
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, ConfigDict, Field
 
-from agent.tools import DemoProfile
-from agent.runner import run_agent, AgentUnavailable
+from agents.tools import DemoProfile
+from agents.runner import run_agent, AgentUnavailable
 
 router = APIRouter(prefix="/agent", tags=["Agent"])
 

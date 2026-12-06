@@ -15,11 +15,16 @@ FEATURES = ["age", "sex", "bmi_category", "smoking_status", "asthma_history", "c
 
 app = FastAPI(title="OccuHealth AI", description="Research prototype: classifies self-reported NHIS absence. ", version="0.1.0")
 
+# routers
 from rag.router import router as rag_router
 app.include_router(rag_router)
 
 from rag.qa_router import router as qa_router
 app.include_router(qa_router)
+
+from agents.router import router as agent_router
+app.include_router(agent_router)
+
 
 
 class WorkerFeatures(BaseModel):

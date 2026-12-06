@@ -1,4 +1,3 @@
-"""Read-only, allow-listed tools using the existing Python API handlers."""
 from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field
@@ -9,12 +8,8 @@ from rag.router import SearchRequest
 DemoProfile = Literal["demo_a", "demo_b"]
 # These are invented examples, not NHIS respondents or real worker records.
 DEMO_PROFILES = {
-    "demo_a": dict(age=35, sex="Female", bmi_category="Normal",
-                   smoking_status="Never smoker", asthma_history=0, copd=0,
-                   hypertension=0, diabetes=0),
-    "demo_b": dict(age=50, sex="Male", bmi_category="Overweight",
-                   smoking_status="Former smoker", asthma_history=1, copd=0,
-                   hypertension=1, diabetes=0),
+    "demo_a": dict(age=35, sex="Female", bmi_category="Normal", smoking_status="Never smoker", asthma_history=0, copd=0, hypertension=0, diabetes=0),
+    "demo_b": dict(age=50, sex="Male", bmi_category="Overweight", smoking_status="Former smoker", asthma_history=1, copd=0, hypertension=1, diabetes=0),
 }
 
 
@@ -24,21 +19,21 @@ class NoArguments(BaseModel):
 
 class GuidanceArguments(BaseModel):
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
-    question: str = Field(min_length=1, max_length=500,
-                          description="A general occupational health guidance question without personal details")
+    question: str = Field(min_length=1, max_length=500, description="A general occupational health guidance question without personal details")
 
 
 def definition(name, description, schema):
-    return {"type": "function", "function": {
-        "name": name, "description": description,
-        "parameters": schema.model_json_schema(),
-    }}
+    return {"type": "function", 
+            "function": {
+                "name": name, "description": description,
+                "parameters": schema.model_json_schema(),
+                }
+            }
 
 
 def available_tools(profile):
-    tools = [definition("search_guidance",
-        "Retrieve and generate source-cited general guidance about occupational health in Great Britain.",
-        GuidanceArguments)]
+    tools = [
+        definition("search_guidance", "Retrieve and generate source-cited general guidance about occupational health in Great Britain.", GuidanceArguments)]
     if profile in DEMO_PROFILES:
         tools += [
             definition("predict_absence", "Show the retrospective classifier output for the explicitly selected fictional demo profile. Not a future risk or employment decision.", NoArguments),
