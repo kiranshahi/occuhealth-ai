@@ -40,18 +40,24 @@ Currently available tools are
 #### AGENT test case
 
 ##### RAG
+`
 {
   "question": "How can employers manage workplace stress?"
 }
+`
 
 ##### Machine learning prediction
+`
 {
   "question": "Show the historical absence classifier output for the fictional demo profile.",
   "demo_profile": "demo_a"
 }
+`
 
 #### Multi tool orchestration
+`
 {
   "question": "Explain the fictional demo prediction and provide general guidance on workplace stress.",
   "demo_profile": "demo_b"
 }
+`
