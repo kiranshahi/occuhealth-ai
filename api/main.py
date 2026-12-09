@@ -11,9 +11,22 @@ from pydantic import BaseModel, Field
 
 MODEL_DIR = Path(os.environ.get("OCCUHEALTH_MODEL_DIR", Path(__file__).resolve().parents[1] / "models"))
 
-FEATURES = ["age", "sex", "bmi_category", "smoking_status", "asthma_history", "copd", "hypertension", "diabetes",]
+FEATURES = [
+    "age",
+    "sex",
+    "bmi_category",
+    "smoking_status",
+    "asthma_history",
+    "copd",
+    "hypertension",
+    "diabetes",
+]
 
-app = FastAPI(title="OccuHealth AI", description="Research prototype: classifies self-reported NHIS absence. ", version="0.1.0")
+app = FastAPI(
+    title="OccuHealth AI",
+    description="Research prototype: classifies self-reported NHIS absence. ",
+    version="0.1.0",
+)
 
 # routers
 from rag.router import router as rag_router
@@ -25,13 +38,20 @@ app.include_router(qa_router)
 from agents.router import router as agent_router
 app.include_router(agent_router)
 
+from rag.admin_router import router as admin_router
+app.include_router(admin_router)
 
 
 class WorkerFeatures(BaseModel):
     age: int = Field(ge=18, le=85, description="85 represents age 85+")
     sex: Literal["Male", "Female"]
     bmi_category: Literal["Underweight", "Normal", "Overweight", "Obese"]
-    smoking_status: Literal["Current daily smoker", "Current occasional smoker", "Former smoker", "Never smoker"]
+    smoking_status: Literal[
+        "Current daily smoker",
+        "Current occasional smoker",
+        "Former smoker",
+        "Never smoker",
+    ]
     asthma_history: Literal[0, 1]
     copd: Literal[0, 1]
     hypertension: Literal[0, 1]
@@ -62,14 +82,17 @@ def prediction(model, row):
     return {
         "target": "any_absence",
         "probability": probability,
-        "interpretation": "Estimated probability of historical self-reported absence; "
+        "interpretation": "Estimated probability of historical self-reported absence; ",
     }
 
 
 @app.get("/health")
 def health():
     model = load_model()
-    return {"status": "ready", "classifier": type(model.named_steps["classifier"]).__name__}
+    return {
+        "status": "ready",
+        "classifier": type(model.named_steps["classifier"]).__name__,
+    }
 
 
 @app.post("/predict")
@@ -83,9 +106,13 @@ def load_explainer():
     model = load_model()
     try:
         import shap
+
         background = joblib.load(MODEL_DIR / "shap_background.joblib")
         names = list(model.named_steps["preprocessor"].get_feature_names_out())
-        if not isinstance(background, pd.DataFrame) or list(background.columns) != names:
+        if (
+            not isinstance(background, pd.DataFrame)
+            or list(background.columns) != names
+        ):
             raise ValueError("SHAP background does not match the fitted preprocessor")
         return shap.Explainer(model.named_steps["classifier"], background)
     except Exception as exc:
@@ -126,16 +153,17 @@ def explain(payload: WorkerFeatures):
     except HTTPException:
         raise
     except Exception as exc:
-        raise HTTPException(503, detail="Unable to explain this fitted model. "
-                            "Check classifier/SHAP compatibility and background.") from exc
+        raise HTTPException(503, detail="Unable to explain this fitted model. Check classifier/SHAP compatibility and background.") from exc
     order = np.argsort(np.abs(contributions))[::-1]
     result["explanation"] = {
-        "units": units, "baseline": baseline, "model_output": total,
+        "units": units,
+        "baseline": baseline,
+        "model_output": total,
         "top_features": [
             {"feature": names[i], "shap_value": float(contributions[i])}
             for i in order[:8]
         ],
         "other_features_sum": float(contributions[order[8:]].sum()),
-        "note": "Feature contributions describe model associations, not causal effects."
+        "note": "Feature contributions describe model associations, not causal effects.",
     }
     return result
