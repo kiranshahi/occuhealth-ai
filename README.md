@@ -25,10 +25,10 @@ Please run the following command in your terminal. Also make sure that you have 
 python -m uvicorn api.main:app --reload
 ```
 
-Frontend dependencies
-[Angular CLI       : 21.2.11](https://angular.dev/installation)
-[Node.js           : 24.18.0](https://nodejs.org/en/download)
-Package Manager   : npm 11.16.0
+##### Frontend dependencies
+- [Angular CLI       : 21.2.11](https://angular.dev/installation)
+- [Node.js           : 24.18.0](https://nodejs.org/en/download)
+- Package Manager   : npm 11.16.0
 
 
 To run UI, please go inside frontend folder and run following command
