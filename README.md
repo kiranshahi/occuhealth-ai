@@ -21,7 +21,21 @@ The project uses publicly available datasets from the National Health Interview 
 Please run the following command in your terminal. Also make sure that you have installed `fastapi uvicorn`
 
 
-`python -m uvicorn api.main:app --reload`
+```
+python -m uvicorn api.main:app --reload
+```
+
+Frontend dependencies
+[Angular CLI       : 21.2.11](https://angular.dev/installation)
+[Node.js           : 24.18.0](https://nodejs.org/en/download)
+Package Manager   : npm 11.16.0
+
+
+To run UI, please go inside frontend folder and run following command
+```
+ng serve
+```
+
 
 ### Retrieval Augmented Generation (RAG)
 
