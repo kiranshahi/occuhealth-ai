@@ -41,7 +41,6 @@ SCHEMA = AnswerDraft.model_json_schema()
 
 
 def ollama_generate(messages, model):
-    """Call a local Ollama server; no cloud API or API key is required."""
     body = {
         "model": model,
         "messages": messages,
@@ -50,6 +49,7 @@ def ollama_generate(messages, model):
         "think": False,
         "options": {"temperature": 0, "num_predict": 800, "num_ctx": 8192},
     }
+
     request = Request("http://127.0.0.1:11434/api/chat", data=json.dumps(body).encode("utf-8"), headers={"Content-Type": "application/json"}, method="POST")
     try:
         # Do not forward local requests through a system HTTP proxy.
@@ -68,9 +68,7 @@ def answer_question(question, k=3, backend=None, generate=None):
         raise ValueError("A non-empty question is required")
     backend = backend or os.getenv("OCCUHEALTH_RAG_BACKEND", "lexical")
     model = os.getenv("OCCUHEALTH_LLM_MODEL", "qwen3:4b")
-    result = {"status": "insufficient_evidence",
-              "answer": "I cannot answer this reliably from the available guidance.",
-              "claims": [], "sources": [], "model": model, "backend": backend, "note": NOTE}
+    result = {"status": "insufficient_evidence", "answer": "I cannot answer this reliably from the available guidance.", "claims": [], "sources": [], "model": model, "backend": backend, "note": NOTE}
     documents = get_retriever(backend).search(question, k)
     if not documents:
         return result
@@ -106,13 +104,10 @@ def answer_question(question, k=3, backend=None, generate=None):
           ("id", "title", "publisher", "url", "reviewed_on", "jurisdiction")}}
         for sid in used_ids
     ]
-    claims = [{"text": claim.text,
-               "citations": [numbers[sid] for sid in dict.fromkeys(claim.source_ids)]}
+    claims = [{"text": claim.text, "citations": [numbers[sid] for sid in dict.fromkeys(claim.source_ids)]}
               for claim in draft.claims]
-    answer = "\n".join(claim["text"] + " " +
-                       " ".join(f"[{n}]" for n in claim["citations"]) for claim in claims)
-    return {**result, "status": "answered", "answer": answer,
-            "claims": claims, "sources": sources}
+    answer = "\n".join(claim["text"] + " " +" ".join(f"[{n}]" for n in claim["citations"]) for claim in claims)
+    return {**result, "status": "answered", "answer": answer, "claims": claims, "sources": sources}
 
 
 if __name__ == "__main__":

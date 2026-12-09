@@ -27,9 +27,7 @@
     <header class="topbar">
       <div class="breadcrumb">Workspace <span>/</span> {{view() === 'assistant' ? 'AI Assistant' : view() === 'model' ? 'Model lab' : 'Research'}}</div>
       <div class="top-right">
-        <a href="http://127.0.0.1:8000/docs" target="_blank" rel="noopener noreferrer" class="api-link"> 
-          API docs <span class="material-symbols-outlined">trending_up</span> 
-        </a>
+        <a href="http://127.0.0.1:8000/docs" target="_blank" rel="noopener noreferrer" class="api-link"> API docs <span class="material-symbols-outlined">trending_up</span> </a>
       </div>
     </header>
     <div class="content">
@@ -66,11 +64,11 @@
               </button>
               }
             </div>
-            <button class="demo-link" (click)="prepareCombinedDemo()">Try a combined model + guidance demonstration →</button>
+            <button class="demo-link" (click)="prepareCombinedDemo()">Try a combined model + guidance demonstration→</button>
             } @for (turn of turns(); track turn.id) {
             <article class="turn" [class.selected]="selectedTurn() === turn.id">
               <div class="user-message">
-                <small> YOU @if (turn.profile) { {{turn.profile === 'demo_a' ? 'Fictional Employee A' : 'Fictional Employee B'}} } </small>
+                <small> YOU @if (turn.profile) { {{turn.profile === 'demo_a' ? 'Fictional Employee A' : 'FictionalEmployee B'}} } </small>
                 <p>{{turn.question}}</p>
               </div>
               <div class="answer-message">
@@ -92,7 +90,10 @@
                 <p class="error" role="alert">{{turn.error}}</p>
                 <button class="text-button" (click)="fillQuestion(turn.question)">Use question again</button>
                 } @else {
-                <div class="loading-line"><span class="spinner"></span> Selecting tools and processing results ...</div>
+                <div class="loading-line">
+                  <span class="spinner"></span>
+                  Selecting tools and processing results ...
+                </div>
                 <p class="muted">Local model inference may take a minute or longer.</p>
                 }
               </div>
@@ -255,7 +256,9 @@
             <p>Loading classifier and SHAP results from FastAPI.</p>
           </section>
           } @else if (modelError()) {
-          <section class="card result-placeholder"><div class="error" role="alert">{{modelError()}}</div></section>
+          <section class="card result-placeholder">
+            <div class="error" role="alert">{{modelError()}}</div>
+          </section>
           } @else if (modelResult(); as pred) {
           <section class="card metric">
             <div>
@@ -264,7 +267,9 @@
               <p>Probability of the historical NHIS absence class for the fictional input.</p>
               <small>Target: {{pred.target}} · Not a validated future risk score</small>
             </div>
-            <div class="prob-track" role="meter" aria-label="Historical classifier probability" [attr.aria-valuenow]="pred.probability * 100" aria-valuemin="0" aria-valuemax="100"><div [style.width.%]="pred.probability * 100"></div></div>
+            <div class="prob-track" role="meter" aria-label="Historical classifier probability" [attr.aria-valuenow]="pred.probability * 100" aria-valuemin="0" aria-valuemax="100">
+              <div [style.width.%]="pred.probability * 100"></div>
+            </div>
           </section>
           } @else {
           <section class="card result-placeholder">

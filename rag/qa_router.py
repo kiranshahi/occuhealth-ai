@@ -1,4 +1,3 @@
-"""Add the RAG answer generation endpoint without replacing the search router."""
 from fastapi import APIRouter, HTTPException
 from rag.router import SearchRequest
 from rag.generator import answer_question, GenerationUnavailable
