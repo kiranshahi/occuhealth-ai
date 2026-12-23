@@ -12,10 +12,10 @@ def add_document(document: dict):
     document = {"id": str(uuid4()), **document}
 
     with write_lock:
-        existing = (CORPUS.read_text(encoding="utf-8") if CORPUS.exists() else "")
-        content = (existing.rstrip() + "\n" if existing.strip() else "")
+        existing = CORPUS.read_text(encoding="utf-8") if CORPUS.exists() else ""
+        content = existing.rstrip() + "\n" if existing.strip() else ""
 
-        content += json.dumps(document,ensure_ascii=False) + "\n"
+        content += json.dumps(document, ensure_ascii=False) + "\n"
 
         temporary = CORPUS.with_suffix(".tmp")
         temporary.write_text(content, encoding="utf-8")

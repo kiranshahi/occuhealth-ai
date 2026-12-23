@@ -12,6 +12,10 @@ def rag_ask(request: SearchRequest):
     try:
         return answer_question(request.question, k=request.k)
     except GenerationUnavailable as exc:
-        raise HTTPException(503, detail="Local LLM unavailable. Check Ollama and the installed model.") from exc
+        raise HTTPException(
+            503, detail="Local LLM unavailable. Check Ollama and the installed model."
+        ) from exc
     except Exception as exc:
-        raise HTTPException(503, detail="RAG service unavailable. Check the retriever configuration.") from exc
+        raise HTTPException(
+            503, detail="RAG service unavailable. Check the retriever configuration."
+        ) from exc
